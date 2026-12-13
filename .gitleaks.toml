@@ -1,0 +1,16 @@
+title = "exitcheck-gitleaks-config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "coingecko-api-key"
+description = "CoinGecko API key (CG-...)"
+regex = '''CG-[A-Za-z0-9]{20,30}'''
+keywords = ["cg-"]
+
+[[rules]]
+id = "solana-private-key-array"
+description = "Solana keypair byte array"
+regex = '''\[\s*\d{1,3}(?:\s*,\s*\d{1,3}){31,87}\s*\]'''
+keywords = []

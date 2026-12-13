@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Next.js 14 App Router runtime: compiles pages + app/api/* route handlers
+# as Netlify serverless functions. Env vars (COINGECKO_API_KEY etc.) are set
+# in the Netlify UI (Site settings → Environment variables) or:
+#   netlify env:set COINGECKO_API_KEY "your-key-here"
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

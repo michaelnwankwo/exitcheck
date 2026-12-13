@@ -1,0 +1,44 @@
+{
+  "data": {
+    "id": "SAMPLEWALLET1111111111111111111111111111111",
+    "type": "wallet_balance",
+    "attributes": {
+      "wallet_address": "SAMPLEWALLET1111111111111111111111111111111",
+      "total_value_usd": "420.10",
+      "total_holdings": 2,
+      "networks": [{ "network": "solana", "value_usd": "420.10", "holdings": 2, "last_updated_at": "2026-12-13T00:00:00Z" }],
+      "balances": [
+        {
+          "network": "solana",
+          "address": "MOCKMINT11111111111111111111111111111111111",
+          "token_type": "spl",
+          "name": "Mock Token",
+          "symbol": "MOCK",
+          "decimals": 5,
+          "balance_raw": "500000000",
+          "balance": "5000",
+          "price_usd": "0.00002",
+          "value_usd": "0.10",
+          "h24_price_change_percentage": "-3.2",
+          "total_reserve_in_usd": "25000.55",
+          "coingecko_coin_id": null
+        },
+        {
+          "network": "solana",
+          "address": "MOCKMINT22222222222222222222222222222222222",
+          "token_type": "spl",
+          "name": "No Price Token",
+          "symbol": "NOPRICE",
+          "decimals": 9,
+          "balance_raw": "10000000000",
+          "balance": null,
+          "price_usd": null,
+          "value_usd": null,
+          "h24_price_change_percentage": null,
+          "total_reserve_in_usd": null,
+          "coingecko_coin_id": null
+        }
+      ]
+    }
+  }
+}

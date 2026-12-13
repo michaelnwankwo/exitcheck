@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --gecko-lime: #8dc63f;
+  --gecko-lime-bright: #a3e635;
+  --hairline-lime: rgba(141, 198, 63, 0.16);
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(141, 198, 63, 0.07), transparent 60%),
+    radial-gradient(900px 420px at -10% 20%, rgba(56, 189, 248, 0.05), transparent 55%),
+    #0b0e11;
+  color: #f3f4f6;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+::selection {
+  background: rgba(141, 198, 63, 0.35);
+  color: #f3f4f6;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink-700/80 bg-ink-800/80 p-4 shadow-card-tint backdrop-blur-sm;
+    border-color: color-mix(in srgb, var(--gecko-lime) 16%, #232a33);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    @apply btn bg-gecko-500 text-[#0b0e11] shadow-lime-glow hover:bg-gecko-400;
+  }
+  .btn-primary:focus-visible {
+    @apply outline-none ring-2 ring-gecko-400/60 ring-offset-2 ring-offset-ink-950;
+  }
+  .btn-secondary {
+    @apply btn border border-ink-700 bg-ink-800 text-zinc-100 hover:border-gecko-500/40 hover:bg-ink-700;
+  }
+  .btn-secondary:focus-visible {
+    @apply outline-none ring-2 ring-gecko-500/40 ring-offset-2 ring-offset-ink-950;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium tracking-wide;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+}
+
+/* ---------- ambient radar/scale grid (hero + header) ---------- */
+.radar-grid {
+  position: relative;
+}
+.radar-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(rgba(141, 198, 63, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 198, 63, 0.6) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 75%);
+}
+.radar-grid::after {
+  content: '';
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  margin-left: -280px;
+  pointer-events: none;
+  opacity: 0.05;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(141, 198, 63, 0.9) 40deg, transparent 80deg);
+  animation: radar-spin 28s linear infinite;
+}
+
+/* ---------- staggered row/child entrance ---------- */
+.stagger > * {
+  animation: fade-slide-up 0.5s ease-out both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.13s; }
+.stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.stagger > *:nth-child(5) { animation-delay: 0.23s; }
+.stagger > *:nth-child(6) { animation-delay: 0.28s; }
+.stagger > *:nth-child(7) { animation-delay: 0.33s; }
+.stagger > *:nth-child(8) { animation-delay: 0.38s; }
+.stagger > *:nth-child(9) { animation-delay: 0.43s; }
+.stagger > *:nth-child(n + 10) { animation-delay: 0.48s; }
+
+/* ---------- gecko mascot micro-motion (GPU transforms) ---------- */
+.gecko-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gecko-blink 4.6s ease-in-out infinite;
+}
+.gecko-tail {
+  transform-box: fill-box;
+  transform-origin: 8% 50%;
+  animation: gecko-tail-sway 3.4s ease-in-out infinite;
+}
+.gecko-tongue {
+  transform-box: fill-box;
+  transform-origin: left center;
+  opacity: 0;
+}
+.gecko:hover .gecko-tongue,
+.gecko--flick .gecko-tongue {
+  animation: gecko-tongue-flick 0.9s ease-out;
+}
+
+@keyframes gecko-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+@keyframes gecko-tail-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes gecko-tongue-flick {
+  0% { transform: scaleX(0); opacity: 0; }
+  35% { transform: scaleX(1); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+/* ---------- countdown freshness bar (QuoteCard) ---------- */
+.countdown-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(35, 42, 51, 0.9);
+}
+.countdown-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s linear, background-color 0.4s ease;
+}
+
+/* ---------- telemetry shimmer (market pulse strip) ---------- */
+.telemetry-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.telemetry-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.35), transparent);
+  animation: shimmer 2.6s linear infinite;
+}
+
+/* ---------- accessible motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .radar-grid::after,
+  .telemetry-shimmer::after {
+    display: none;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e11;
+}
+::-webkit-scrollbar-thumb {
+  background: #232a33;
+  border-radius: 8px;
+  border: 2px solid #0b0e11;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e3742;
+}

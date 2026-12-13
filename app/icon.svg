@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ec-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12161C"/>
+      <stop offset="1" stop-color="#0B0E11"/>
+    </linearGradient>
+    <linearGradient id="ec-head" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#A3E635"/>
+      <stop offset="1" stop-color="#8DC63F"/>
+    </linearGradient>
+    <linearGradient id="ec-exit" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#8DC63F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- obsidian tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#ec-bg)" stroke="#8DC63F" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- exit route: checkmark whose long arm fires off as an up-right arrow -->
+  <path d="M13 47 L23.5 56 L48.7 27.3" fill="none" stroke="url(#ec-exit)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 19 L54.4 32.3 L43 22.3 Z" fill="url(#ec-exit)" stroke="url(#ec-exit)" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- gecko head profile, layered above the route -->
+  <circle cx="20" cy="21" r="12" fill="url(#ec-head)"/>
+  <path d="M26 19 L38 24 L26 29 Z" fill="url(#ec-head)" stroke="url(#ec-head)" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- eye -->
+  <ellipse cx="19" cy="18" rx="4.6" ry="5" fill="#0B0E11"/>
+  <circle cx="20.6" cy="16.4" r="1.6" fill="#E9FFC9"/>
+</svg>

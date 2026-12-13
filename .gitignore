@@ -1,0 +1,25 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+uploads/
+
+# dependencies / build
+node_modules/
+.pnpm-store/
+.next/
+out/
+build/
+.turbo/
+
+# test artifacts
+coverage/
+playwright-report/
+test-results/
+
+# misc
+.DS_Store
+.smoke/
+*.pem
+*.log
+npm-debug.log*
