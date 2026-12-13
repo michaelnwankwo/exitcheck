@@ -2,6 +2,7 @@
  * Pure transforms from CoinGecko/GeckoTerminal JSON payloads to domain types.
  * Null-safe by contract: missing/unknown upstream values stay null — never 0.
  */
+import { normalizeMint } from './mint';
 import { stamp } from '../provenance';
 import type {
   HoldingRow,
@@ -66,7 +67,7 @@ export function toHoldings(raw: unknown): WalletHolding[] {
     if (!mint) return [];
     return [
       {
-        mint,
+        mint: normalizeMint(mint),
         symbol: strOrNull(b.symbol) ?? 'UNKNOWN',
         name: strOrNull(b.name),
         decimals: numOrNull(b.decimals) ?? 0,

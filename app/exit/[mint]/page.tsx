@@ -13,6 +13,7 @@ import QuoteCardView from '@/components/QuoteCard';
 import RiskFlags from '@/components/RiskFlags';
 import Shell from '@/components/Shell';
 import { rowToAmountRaw, buildExitRows } from '@/lib/exit/capacity';
+import { isNativeSolMint, normalizeMint } from '@/lib/coingecko/mint';
 import type {
   ExecutionReceipt,
   ExitCapacityRow,
@@ -31,6 +32,7 @@ import { USDC_MINT } from '@/lib/constants';
 interface TokenPayload {
   snapshot: TokenSnapshot;
   flags: RiskFlag[];
+  unindexed?: boolean;
 }
 
 interface WalletPayload {
@@ -48,7 +50,8 @@ interface QuotePayload {
 function ExitInner() {
   const params = useParams<{ mint: string }>();
   const search = useSearchParams();
-  const mint = params.mint;
+  const rawMint = params.mint;
+  const mint = normalizeMint(rawMint);
   const address = search.get('address') ?? '';
   const hasWallet = isSolanaAddress(address);
 
@@ -118,6 +121,8 @@ function ExitInner() {
   const rows = useMemo(() => (holding ? buildExitRows(holding) : []), [holding]);
   const snapshot = token?.data.snapshot ?? null;
   const quoteStale = quote !== null && Date.now() - quotedAtMs > 30_000;
+  const unindexed = token?.data.unindexed === true;
+  const displaySymbol = isNativeSolMint(rawMint) ? 'SOL' : (snapshot?.symbol ?? shortAddr(mint));
 
   const flags: RiskFlag[] = useMemo(() => {
     const base = token?.data.flags ?? [];
@@ -186,14 +191,16 @@ function ExitInner() {
               Portfolio
             </Link>
             {' / '}
-            <span className="text-zinc-400">{snapshot?.symbol ?? shortAddr(mint)}</span>
+            <span className="text-zinc-400">{displaySymbol}</span>
           </nav>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <GeckoPulse size={26} title="Exit plan" />
-            Exit plan — {snapshot?.symbol ?? shortAddr(mint)}
+            Exit plan — {displaySymbol}
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            {snapshot?.name ?? 'Token'} · mint <span className="font-mono">{shortAddr(mint, 6, 6)}</span>
+            {isNativeSolMint(rawMint) ? 'Native SOL' : (snapshot?.name ?? 'Token')} · mint{' '}
+            <span className="font-mono">{shortAddr(mint, 6, 6)}</span>
+            {isNativeSolMint(rawMint) ? ' — venue quotes route via wrapped SOL' : ''}
           </p>
         </div>
         {token ? <ModeBadge mode={token.meta.mode} /> : null}
@@ -213,6 +220,13 @@ function ExitInner() {
           {token && token.meta.mode === 'stale' ? (
             <div className="mt-4">
               <StaleBanner onRetry={() => setNonce((n) => n + 1)} />
+            </div>
+          ) : null}
+
+          {unindexed ? (
+            <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm text-amber-200">
+              Unindexed token metadata — CoinGecko has not indexed this mint yet. Figures below come only from the
+              wallet report; venue quotes still come live from Jupiter.
             </div>
           ) : null}
 

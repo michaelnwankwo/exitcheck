@@ -6,6 +6,7 @@ import type { QuoteCard } from '@/lib/exit/types';
 import { envelope, stamp, type Provenance } from '@/lib/provenance';
 import { JupiterError, getOrder } from '@/lib/jupiter/client';
 import { numOrNull } from '@/lib/coingecko/transform';
+import { normalizeMint } from '@/lib/coingecko/mint';
 import { isSolanaAddress } from '@/lib/solana/address';
 
 export const runtime = 'nodejs';
@@ -36,6 +37,20 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const inputMint = normalizeMint(body.inputMint);
+  const outputMint = normalizeMint(body.outputMint);
+  if (inputMint === outputMint) {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'invalid_request',
+          message: 'Input and output mints are identical — exit native SOL against USDC, not SOL.',
+        },
+      },
+      { status: 400 },
+    );
+  }
+
   if (isFixtureMode()) {
     return NextResponse.json(
       envelope<QuoteResponse | null>(null, 'fixture', [stamp('jupiter', 'FIXTURE /swap/v2/order')], {
@@ -48,8 +63,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const order = await getOrder({
-      inputMint: body.inputMint,
-      outputMint: body.outputMint,
+      inputMint,
+      outputMint,
       amountRaw: body.amountRaw,
       taker: body.taker,
     });
