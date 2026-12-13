@@ -40,7 +40,7 @@ Open http://localhost:3000, paste a Solana address that holds SPL tokens, and cl
 
 1. Unzip the project, then push it to a public GitHub repo (or run `netlify init` locally).
 2. `netlify.toml` pins Node 20 and `@netlify/plugin-nextjs` (v5) — Netlify compiles the App Router pages and `app/api/*` route handlers as serverless functions automatically.
-3. Set environment variables in **Site settings → Environment variables** (or `netlify env:set COINGECKO_API_KEY "…"`). Never in the repo.
+3. Set environment variables in **Site settings → Environment variables** (or `netlify env:set COINGECKO_API_KEY "…"`). Never in the repo. If Netlify’s secrets scanner flags `NEXT_PUBLIC_SOLANA_NETWORK`, that value is public client config (inlined into the browser bundle by design): the repo already excludes it via `SECRETS_SCAN_OMIT_KEYS` in `netlify.toml` — when env vars live in the UI, also add `SECRETS_SCAN_OMIT_KEYS=NEXT_PUBLIC_SOLANA_NETWORK` there. Never disable secrets scanning globally.
 4. Deploy with `netlify deploy --build --prod`, or connect the repo for Git-based deploys.
 5. Verify the live build: open `https://<your-site>.netlify.app/api/health` and confirm `dataMode: "live"` and sane `/key` counters.
 

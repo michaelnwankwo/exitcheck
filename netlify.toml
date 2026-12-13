@@ -4,6 +4,12 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # NEXT_PUBLIC_SOLANA_NETWORK is public client config: Next.js inlines its
+  # value into the browser bundle by design, which trips Netlify's secrets
+  # scanner as a false positive. Exclude this ONE key from scanning —
+  # COINGECKO_API_KEY, JUPITER_API_KEY, SOLANA_RPC_URL and every other value
+  # stay fully scanned. Never set SECRETS_SCAN_ENABLED=false.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SOLANA_NETWORK"
 
 # Next.js 14 App Router runtime: compiles pages + app/api/* route handlers
 # as Netlify serverless functions. Env vars (COINGECKO_API_KEY etc.) are set
