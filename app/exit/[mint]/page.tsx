@@ -8,7 +8,7 @@ import Attribution from '@/components/Attribution';
 import { ErrorMessage, ModeBadge, Skeleton, StaleBanner } from '@/components/Badges';
 import ExecuteButton from '@/components/ExecuteButton';
 import ExitCapacityLadder from '@/components/ExitCapacityLadder';
-import GeckoPulse from '@/components/GeckoPulse';
+import GeckoPulse, { GeckoDash } from '@/components/GeckoPulse';
 import QuoteCardView from '@/components/QuoteCard';
 import RiskFlags from '@/components/RiskFlags';
 import Shell from '@/components/Shell';
@@ -346,6 +346,12 @@ function ExitInner() {
                 </p>
               </div>
             )
+          ) : null}
+
+          {quoteLoading ? (
+            <div className="mt-3">
+              <GeckoDash label="Fetching venue quote" />
+            </div>
           ) : null}
 
           {quoteError ? (

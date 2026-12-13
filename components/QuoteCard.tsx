@@ -37,7 +37,7 @@ export default function QuoteCard({ card, quotedAtMs, outSymbol, outDecimals, on
     <div className={`card ${expired ? 'border-amber-500/50' : 'border-gecko-500/40'}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <GeckoPulse size={22} active title="Quote refreshed" />
+          <GeckoPulse key={`${quotedAtMs}-${card.quoteId}`} size={22} active title="Quote refreshed" />
           <span className="chip border-gecko-500/60 bg-gecko-500/10 text-gecko-300">QUOTE</span>
           <span className="text-xs text-zinc-500">
             Jupiter route · {card.router ?? 'unknown venue'} · id {shortAddr(card.quoteId, 6, 4)}

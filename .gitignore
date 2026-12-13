@@ -1,8 +1,16 @@
 # secrets — never commit
+# .env.* also covers .env.local and .env.*.local
 .env
 .env.*
 !.env.example
 uploads/
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+# public/screenshots/ is committed on purpose (submission deliverable) —
+# never add captures that show API keys, tokens, or private wallet details
 
 # dependencies / build
 node_modules/

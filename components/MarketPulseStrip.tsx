@@ -106,10 +106,10 @@ export default function MarketPulseStrip() {
 
         <span className="ml-auto hidden items-center gap-2 text-zinc-600 md:flex">
           <span className="num">
-            {health?.usage.rateLimitPerMinute ? `${health.usage.rateLimitPerMinute} RPM` : '500 RPM'}
+            {health?.usage.rateLimitPerMinute ? `${health.usage.rateLimitPerMinute} RPM` : '—'}
           </span>
           <span>·</span>
-          <span>{health?.cacheStore === 'redis' ? 'redis cache' : 'edge cache'}</span>
+          <span>{health ? (health.cacheStore === 'redis' ? 'redis cache' : 'memory cache') : '—'}</span>
         </span>
       </div>
     </div>

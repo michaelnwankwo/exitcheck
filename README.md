@@ -59,7 +59,7 @@ UPSTASH_REDIS_REST_TOKEN=
 NEXT_PUBLIC_SOLANA_NETWORK=mainnet-beta
 ```
 
-**Key hygiene (hard rule):** the API key lives only in `.env` (git-ignored) and deployment secrets. All external calls (CoinGecko, Jupiter, Solana RPC) run exclusively inside Next.js Node route handlers (`app/api/*`); `lib/env.ts` is `server-only`. The browser only talks to same-origin `/api/*`. Never commit keys — a leaked key is grounds for disqualification.
+**Key hygiene (hard rule):** the API key lives only in `.env` (git-ignored) and deployment secrets. All external calls (CoinGecko, Jupiter, Solana RPC) run exclusively inside Next.js Node route handlers (`app/api/*`); `lib/env.ts` is `server-only`. The browser only talks to same-origin `/api/*`. Never commit keys — a leaked key is grounds for disqualification. Never capture or commit screenshots, demo recordings, or logs that show API keys, tokens, or private wallet details: redact before publishing, and scrub `public/screenshots/` before each commit.
 
 ## How Coingecko API is used
 
