@@ -76,6 +76,11 @@ export async function POST(req: NextRequest) {
       markValueUsd !== null && outAmountUsd !== null && markValueUsd > 0
         ? ((markValueUsd - outAmountUsd) / markValueUsd) * 100
         : null;
+    // Jupiter returns priceImpact as percent (-0.144 = -0.144%) and
+    // priceImpactPct as the same value in fraction form (-0.00144). The card
+    // field carries percent for display.
+    const impactFraction = numOrNull(order.priceImpactPct);
+    const impactPercent = numOrNull(order.priceImpact) ?? (impactFraction !== null ? impactFraction * 100 : null);
 
     const card: QuoteCard = {
       inputMint: order.inputMint,
@@ -85,7 +90,7 @@ export async function POST(req: NextRequest) {
       outAmountUsd,
       markValueUsd,
       gapPct,
-      priceImpactPct: numOrNull(order.priceImpactPct),
+      priceImpactPct: impactPercent,
       feeBps: numOrNull(order.feeBps ?? order.platformFee?.feeBps),
       router: order.router ?? order.routePlan?.[0]?.swapInfo?.label ?? null,
       quoteId: order.requestId ?? 'unknown',

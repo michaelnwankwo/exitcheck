@@ -115,7 +115,7 @@ function ExitInner() {
   }, [load, nonce]);
 
   const holding = useMemo(
-    () => wallet?.data.holdings.find((h) => h.mint === mint) ?? null,
+    () => wallet?.data.holdings.find((h) => normalizeMint(h.mint) === mint) ?? null,
     [wallet, mint],
   );
   const rows = useMemo(() => (holding ? buildExitRows(holding) : []), [holding]);

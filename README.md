@@ -14,6 +14,13 @@ Built for **Long Tail — a CoinGecko API Hackathon on Solana** (Superteam × Co
 
 Every number carries **provenance** (provider, endpoint, timestamp). Missing data renders as `No price` / `No route` — values are **never fabricated or coerced to zero**.
 
+## Screenshots
+
+![Landing — paste any public address, no wallet required](public/screenshots/01-landing.png)
+![Portfolio — marked value vs estimated max routable, liquidity depth and risk chips](public/screenshots/02-portfolio.png)
+![Exit plan — on-chain risk flags and the ESTIMATE size ladder](public/screenshots/03-exit-ladder.png)
+![Live venue quote and execution panel — PAPER mode signs nothing](public/screenshots/04-quote.png)
+
 ## Quickstart
 
 ```bash

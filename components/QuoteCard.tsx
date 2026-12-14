@@ -73,9 +73,11 @@ export default function QuoteCard({ card, quotedAtMs, outSymbol, outDecimals, on
         <div>
           <div className="text-xs text-zinc-500">Gap (mark − quote)/mark</div>
           <div className={`num mt-1 text-xl font-semibold ${gapTone}`}>
-            {card.gapPct === null ? '—' : `${card.gapPct >= 0 ? '' : '+'}${fmtPct(-card.gapPct, 2)}`}
+            {card.gapPct === null ? '—' : `${card.gapPct > 0 ? '+' : ''}${fmtPct(card.gapPct, 2)}`}
           </div>
-          <div className="text-xs text-zinc-500">headline mark-vs-routable gap</div>
+          <div className="text-xs text-zinc-500">
+            headline mark-vs-routable gap{card.gapPct !== null && card.gapPct > 0 ? ' — venue pays less than mark' : ''}
+          </div>
         </div>
       </div>
 
